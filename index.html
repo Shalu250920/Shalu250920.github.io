@@ -89,6 +89,9 @@
   .shots figure { margin: 0; }
   .shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; border: 1px solid var(--rule); }
   .shots figcaption { font-size: 12.5px; line-height: 1.35; color: var(--slate); margin-top: 6px; }
+.shots .wide { grid-column: 1 / -1; }
+.shots .wide video { aspect-ratio: 16 / 9; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .shots .wide video { display: none; } .shots .wide { background: url("https://shalu250920.github.io/smart-table-hub/images/smart_table_hub_demo_poster.jpg") center / cover; aspect-ratio: 16 / 9; border-radius: 12px; } .shots .wide figcaption { display: none; } }
   .stack { display: flex; flex-wrap: wrap; gap: 8px; }
   .stack span { font-size: 13.5px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule); color: var(--slate); background: var(--paper); }
   #work .stack span { background: var(--mist); }
@@ -226,6 +229,7 @@
           <h3>Smart Table Hub <span class="pill">Team of 3</span></h3>
           <p class="desc">An ESP32 device for restaurant tables. A sweeping ultrasonic sensor and a motion sensor work together to tell which seats are taken, then update live customer, kitchen and cashier screens.</p>
           <div class="shots">
+            <figure class="wide"><video src="https://shalu250920.github.io/smart-table-hub/images/smart_table_hub_demo.mp4" poster="https://shalu250920.github.io/smart-table-hub/images/smart_table_hub_demo_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Simulation of how Smart Table Hub detects a seated guest and changes its status light"></video><figcaption>Simulation: how the hub detects a guest and updates the table status</figcaption></figure>
             <figure><img src="https://shalu250920.github.io/smart-table-hub/images/smart_table_hub_studio.jpg" alt="3D render of the working Smart Table Hub prototype" loading="lazy" width="1600" height="1000"><figcaption>Working prototype (3D render of the actual build)</figcaption></figure>
             <figure><img src="https://shalu250920.github.io/smart-table-hub/images/smart_table_hub_concept.jpg" alt="AI-generated concept of a finished Smart Table Hub in a wooden and plastic enclosure" loading="lazy" width="1586" height="992" onerror="this.closest('figure').style.display='none'"><figcaption>Product concept: how a finished version could look (AI-generated)</figcaption></figure>
           </div>
