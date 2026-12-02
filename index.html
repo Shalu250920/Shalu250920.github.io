@@ -83,7 +83,7 @@
   .pill.plan { background: color-mix(in srgb, var(--marigold) 22%, transparent); color: color-mix(in srgb, var(--marigold) 45%, var(--ink)); }
   .row .desc { color: var(--slate); margin: 14px 0 18px; max-width: 520px; }
   .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; max-width: 520px; border-radius: 16px; margin: 4px 0 18px; border: 1px solid var(--rule); }
-  .shots { display: grid; grid-template-columns: 1fr 1fr 0.62fr; gap: 12px; max-width: 640px; margin: 4px 0 18px; align-items: start; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 540px; margin: 4px 0 18px; align-items: start; }
   .shots video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid var(--rule); background: #000; }
   @media (max-width: 860px) { .shots { grid-template-columns: 1fr 1fr; } }
   .shots figure { margin: 0; }
@@ -228,7 +228,6 @@
           <div class="shots">
             <figure><img src="https://shalu250920.github.io/smart-table-hub/images/smart_table_hub_studio.jpg" alt="3D render of the working Smart Table Hub prototype" loading="lazy" width="1600" height="1000"><figcaption>Working prototype (3D render of the actual build)</figcaption></figure>
             <figure><img src="https://shalu250920.github.io/smart-table-hub/images/smart_table_hub_concept.jpg" alt="AI-generated concept of a finished Smart Table Hub in a wooden and plastic enclosure" loading="lazy" width="1586" height="992" onerror="this.closest('figure').style.display='none'"><figcaption>Product concept: how a finished version could look (AI-generated)</figcaption></figure>
-            <figure><video src="https://shalu250920.github.io/smart-table-hub/images/smart_table_hub_early_prototype.mp4" poster="https://shalu250920.github.io/smart-table-hub/images/smart_table_hub_early_prototype_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Real footage of the early prototype: the ultrasonic sensor head on a paper cup turning to sweep the table" onerror="this.closest('figure').style.display='none'"></video><figcaption>Real test of the early prototype (paper-cup head) sweeping</figcaption></figure>
           </div>
           <div class="stack"><span>ESP32</span><span>Arduino C++</span><span>Sensor fusion</span><span>Node.js</span><span>Live dashboards</span></div>
           <div class="links">
