@@ -68,10 +68,15 @@
   h2 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4.6vw, 56px); letter-spacing: -.035em; line-height: 1.02; }
   .head p { color: var(--slate); max-width: 380px; }
 
+  #work { background: var(--paper); }
+  #analysis { background: linear-gradient(180deg, #eef1ff 0%, #f4f6fa 100%); }
+  [data-theme="dark"] #analysis { background: linear-gradient(180deg, #161c38 0%, var(--mist) 100%); }
+  #analysis .aitem { border-color: color-mix(in srgb, var(--signal) 18%, var(--rule)); }
   /* Featured work rows */
   .work { border-top: 1.5px solid var(--ink); }
+  .row:last-child { border-bottom: 0; }
   .row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; padding: 44px 0; border-bottom: 1px solid var(--rule); text-decoration: none; position: relative; }
-  .row::before { content: ""; position: absolute; inset: 0 -28px; background: var(--paper); border-radius: 20px; opacity: 0; transform: scale(.98); transition: opacity .35s, transform .35s; z-index: -1; }
+  .row::before { content: ""; position: absolute; inset: 0 -28px; background: var(--mist); border-radius: 20px; opacity: 0; transform: scale(.98); transition: opacity .35s, transform .35s; z-index: -1; }
   .row:hover::before { opacity: 1; transform: none; }
   .row h3 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.03em; line-height: 1.05; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .pill { font: 600 13px var(--body); letter-spacing: 0; padding: 4px 11px; border-radius: 999px; background: var(--signal-soft); color: var(--signal); }
@@ -79,11 +84,16 @@
   .row .desc { color: var(--slate); margin: 14px 0 18px; max-width: 520px; }
   .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; max-width: 520px; border-radius: 16px; margin: 4px 0 18px; border: 1px solid var(--rule); }
   .stack { display: flex; flex-wrap: wrap; gap: 8px; }
-  .stack span { font-size: 13.5px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule); color: var(--slate); background: var(--mist); }
+  .stack span { font-size: 13.5px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule); color: var(--slate); background: var(--paper); }
+  #work .stack span { background: var(--mist); }
   .links { display: flex; gap: 18px; margin-top: 20px; font-weight: 600; font-size: 15px; }
   .links a { text-decoration: none; color: var(--signal); border-bottom: 1.5px solid transparent; transition: border-color .2s; }
   .links a:hover { border-color: var(--signal); }
-  .metric { align-self: center; }
+  .metric { align-self: center; background: var(--mist); border: 1px solid var(--rule); border-radius: 20px; padding: 30px 30px 32px; }
+  .row:nth-child(1) .metric { background: linear-gradient(135deg, #eef1ff, #f7f8ff); }
+  .row:nth-child(2) .metric { background: linear-gradient(135deg, #eaf7f1, #f6fbf8); }
+  .row:nth-child(3) .metric { background: linear-gradient(135deg, #fff6dc, #fffbf0); }
+  [data-theme="dark"] .row .metric { background: var(--paper); }
   .num { font-family: var(--display); font-weight: 800; font-size: clamp(56px, 7vw, 88px); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
   .metric p { color: var(--slate); font-size: 15px; margin-top: 10px; max-width: 360px; }
   .meter { height: 6px; background: var(--rule); border-radius: 3px; margin-top: 18px; overflow: hidden; max-width: 360px; }
@@ -164,7 +174,7 @@
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-copy">
-      <p class="hello">Hi, I'm <b>Sharon Gerad</b>, a data scientist in training.</p>
+      <p class="hello">Hi, I'm <b>Sharon Gerad</b>.</p>
       <h1 aria-label="I turn messy data into honest answers.">
         <span class="w" style="animation-delay:.35s">I turn</span>
         <span class="w" style="animation-delay:.47s">messy</span>
@@ -230,8 +240,8 @@
           <div class="stack"><span>Geospatial ML</span><span>LightGBM</span><span>SHAP</span><span>Streamlit</span></div>
         </div>
         <div class="metric">
-          <div class="num">15–30 min</div>
-          <p>Target warning time before an episode. Results will be published here as each stage is finished.</p>
+          <div class="num">15–30</div>
+          <p>Target minutes of warning before an episode. Results will be published here as each stage is finished.</p>
           <div class="meter"><i style="--v:8%"></i></div>
         </div>
       </article>
@@ -240,7 +250,7 @@
   </div>
 </section>
 
-<section id="analysis" style="padding-top:0">
+<section id="analysis">
   <div class="wrap">
     <div class="head reveal">
       <h2>Analysis projects</h2>
@@ -279,7 +289,7 @@
   </div>
 </section>
 
-<section id="about" style="padding-top:0">
+<section id="about">
   <div class="wrap split">
     <div class="about reveal">
       <h2 style="margin-bottom:28px">About me</h2>
