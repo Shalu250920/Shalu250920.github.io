@@ -106,6 +106,12 @@
   [data-theme="dark"] .row .metric { background: var(--paper); }
   .num { font-family: var(--display); font-weight: 800; font-size: clamp(56px, 7vw, 88px); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
   .metric p { color: var(--slate); font-size: 15px; margin-top: 10px; max-width: 360px; }
+.status-key h4 { margin: 0 0 16px; font-size: 19px; font-weight: 700; color: var(--ink); }
+.status-key ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.status-key li { display: flex; align-items: flex-start; gap: 14px; font-size: 15px; line-height: 1.4; color: var(--slate); }
+.status-key li i { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent), 0 0 14px color-mix(in srgb, var(--c) 55%, transparent); }
+.status-key li b { display: block; color: var(--ink); font-size: 16px; }
+.status-key p { margin-top: 18px; font-size: 14px; }
   .meter { height: 6px; background: var(--rule); border-radius: 3px; margin-top: 18px; overflow: hidden; max-width: 360px; }
   .meter i { display: block; height: 100%; width: var(--v); background: linear-gradient(90deg, var(--signal), var(--marigold)); border-radius: 3px; transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
   .seen .meter i { transform: scaleX(1); }
@@ -239,10 +245,15 @@
             <a href="https://shalu250920.github.io/smart-table-hub/diagrams/Smart_Table_Hub_3D_Household_Build.html" target="_blank" rel="noopener">Explore the 3D build</a>
           </div>
         </div>
-        <div class="metric">
-          <div class="num" data-count="12" data-dec="0" data-suffix=" s">12 s</div>
-          <p>Every seat must stay empty this long before a table is flagged for cleaning, so a guest reaching for a bag doesn't reset it</p>
-          <div class="meter"><i style="--v:60%"></i></div>
+        <div class="metric status-key">
+          <h4>What the status light means</h4>
+          <ul>
+            <li><i style="--c:#22c77a"></i><span><b>Green</b>Table is free</span></li>
+            <li><i style="--c:#5b7cff"></i><span><b>Blue</b>Guest seated: motion and distance both confirm it</span></li>
+            <li><i style="--c:#f5b000"></i><span><b>Amber</b>Order is cooking in the kitchen</span></li>
+            <li><i style="--c:#ff3b4a"></i><span><b>Red</b>Everyone left: table needs cleaning</span></li>
+          </ul>
+          <p>Staff see the same status live on the kitchen and cashier screens.</p>
         </div>
       </article>
 
